@@ -85,6 +85,11 @@ export const getSanitizedConfig = (
         fileUrl: config?.resume?.fileUrl || '',
         fileName: config?.resume?.fileName || '',
       },
+      profile: {
+        bio: config?.profile?.bio || '',
+        location: config?.profile?.location || '',
+        company: config?.profile?.company || '',
+      },
       skills:
         config?.skills
           ?.map((group) => ({
