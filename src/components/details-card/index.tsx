@@ -118,7 +118,7 @@ const OrganizationItem: React.FC<{
         {icon} {title}
       </div>
       <div
-        className={`${skeleton ? 'grow' : ''} text-sm font-normal text-right mr-2 ml-3 space-x-2 ${link ? 'truncate' : ''}`}
+        className={`${skeleton ? 'grow' : ''} text-sm font-normal text-right mr-2 ml-3 space-x-1 ${link ? 'truncate' : ''}`}
         style={{
           wordBreak: 'break-word',
         }}

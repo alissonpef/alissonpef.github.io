@@ -1,5 +1,12 @@
 import { IconType } from 'react-icons';
 import {
+  LuBot,
+  LuBrain,
+  LuDatabase,
+  LuFileSearch,
+  LuNetwork,
+} from 'react-icons/lu';
+import {
   SiDocker,
   SiExpress,
   SiFastapi,
@@ -21,35 +28,40 @@ import {
 } from 'react-icons/si';
 
 export type SkillBrand = {
-  icon?: IconType;
-  color: string;
-  textColor?: string;
+  icon: IconType;
+  // Brand color for the logo. Omit it to use the theme text color (logos that
+  // are black or very dark would disappear on a dark background).
+  color?: string;
 };
 
-// Brand colors and logos, same palette used in the GitHub profile README.
-// Skills without an official logo (U-Net, RAG, ChromaDB...) get a colored
-// or neutral badge without an icon.
+// Every skill gets an icon so the chips look uniform: official logos in their
+// brand color where one exists, a generic icon in the theme accent otherwise.
 const BRANDS: Record<string, SkillBrand> = {
   python: { icon: SiPython, color: '#3776AB' },
   typescript: { icon: SiTypescript, color: '#3178C6' },
-  javascript: { icon: SiJavascript, color: '#F7DF1E', textColor: '#000000' },
-  sql: { color: '#336791' },
+  javascript: { icon: SiJavascript, color: '#F7DF1E' },
+  sql: { icon: LuDatabase },
   pytorch: { icon: SiPytorch, color: '#EE4C2C' },
-  yolo: { icon: SiUltralytics, color: '#111F68' },
+  yolo: { icon: SiUltralytics },
+  'u-net': { icon: LuNetwork },
   opencv: { icon: SiOpencv, color: '#5C3EE8' },
-  langchain: { icon: SiLangchain, color: '#1C3C3C' },
+  llms: { icon: LuBrain },
+  rag: { icon: LuFileSearch },
+  agents: { icon: LuBot },
+  agentes: { icon: LuBot },
+  langchain: { icon: SiLangchain, color: '#1C9C8C' },
   fastapi: { icon: SiFastapi, color: '#009688' },
   pydantic: { icon: SiPydantic, color: '#E92063' },
   'node.js': { icon: SiNodedotjs, color: '#339933' },
-  'express.js': { icon: SiExpress, color: '#000000' },
+  'express.js': { icon: SiExpress },
   pytest: { icon: SiPytest, color: '#0A9EDC' },
   postgresql: { icon: SiPostgresql, color: '#4169E1' },
-  chromadb: { color: '#FF6B35' },
+  chromadb: { icon: LuDatabase, color: '#FF6B35' },
   docker: { icon: SiDocker, color: '#2496ED' },
   git: { icon: SiGit, color: '#F05032' },
-  github: { icon: SiGithub, color: '#181717' },
+  github: { icon: SiGithub },
   'github actions': { icon: SiGithubactions, color: '#2088FF' },
-  linux: { icon: SiLinux, color: '#FCC624', textColor: '#000000' },
+  linux: { icon: SiLinux, color: '#FCC624' },
 };
 
 export const getSkillBrand = (name: string): SkillBrand | undefined =>

@@ -194,7 +194,7 @@ svg {
 }
 
 .avatar img:hover {
-  transform: scale(1.05) rotate(2deg);
+  transform: scale(1.03);
   box-shadow: 0 0 35px rgba(138, 43, 226, 0.7);
 }
 

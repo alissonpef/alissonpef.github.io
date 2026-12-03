@@ -1,6 +1,6 @@
 import { Fragment, useState } from 'react';
 import { AiOutlineFork, AiOutlineStar, AiOutlineGithub } from 'react-icons/ai';
-import { MdInsertLink } from 'react-icons/md';
+import { FiArrowUpRight } from 'react-icons/fi';
 import { ga, getLanguageColor, skeleton } from '../../utils';
 import { t } from '../../utils/i18n';
 import { GithubProject } from '../../interfaces/github-project';
@@ -82,7 +82,7 @@ const GithubProjectCard = ({
   const renderProjects = () => {
     return filteredProjects.map((item, index) => (
       <a
-        className="card shadow-md card-sm bg-base-100 cursor-pointer"
+        className="group card shadow-md card-sm bg-base-100 cursor-pointer transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:ring-1 hover:ring-primary/40"
         href={item.html_url}
         key={index}
         onClick={(e) => {
@@ -97,38 +97,58 @@ const GithubProjectCard = ({
           window?.open(item.html_url, '_blank');
         }}
       >
-        <div className="flex justify-between flex-col p-8 h-full w-full">
+        <div className="flex justify-between flex-col p-6 h-full w-full">
           <div>
-            <div className="flex items-center truncate">
-              <div className="card-title text-lg tracking-wide flex text-base-content opacity-60">
-                <MdInsertLink className="my-auto" />
-                <span>{item.name}</span>
-              </div>
+            <div className="flex items-start justify-between gap-3">
+              <h4 className="card-title text-lg tracking-wide text-base-content break-all">
+                {item.name}
+              </h4>
+              <FiArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-base-content/40 transition-colors group-hover:text-primary" />
             </div>
-            <p className="mb-5 mt-1 text-base-content text-sm">
+            <p className="mt-2 text-sm leading-relaxed text-base-content/75">
               {item.description}
             </p>
+            {item.topics && item.topics.length > 0 && (
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {item.topics
+                  .filter((topic) => topic !== item.language?.toLowerCase())
+                  .slice(0, 4)
+                  .map((topic) => (
+                    <span
+                      key={topic}
+                      className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary"
+                    >
+                      {topic}
+                    </span>
+                  ))}
+              </div>
+            )}
           </div>
-          <div className="flex justify-between text-sm text-base-content truncate">
-            <div className="flex grow">
-              <span className="mr-3 flex items-center">
-                <AiOutlineStar className="mr-0.5" />
-                <span>{item.stargazers_count}</span>
+          <div className="mt-5 flex items-center justify-between text-xs text-base-content/70">
+            <span className="flex items-center">
+              <span
+                className="w-2.5 h-2.5 rounded-full mr-1.5"
+                style={{ backgroundColor: getLanguageColor(item.language) }}
+              />
+              <span>{item.language}</span>
+            </span>
+            {(Number(item.stargazers_count) > 0 ||
+              Number(item.forks_count) > 0) && (
+              <span className="flex items-center gap-3">
+                {Number(item.stargazers_count) > 0 && (
+                  <span className="flex items-center">
+                    <AiOutlineStar className="mr-0.5" />
+                    {item.stargazers_count}
+                  </span>
+                )}
+                {Number(item.forks_count) > 0 && (
+                  <span className="flex items-center">
+                    <AiOutlineFork className="mr-0.5" />
+                    {item.forks_count}
+                  </span>
+                )}
               </span>
-              <span className="flex items-center">
-                <AiOutlineFork className="mr-0.5" />
-                <span>{item.forks_count}</span>
-              </span>
-            </div>
-            <div>
-              <span className="flex items-center">
-                <div
-                  className="w-3 h-3 rounded-full mr-1 opacity-60"
-                  style={{ backgroundColor: getLanguageColor(item.language) }}
-                />
-                <span>{item.language}</span>
-              </span>
-            </div>
+            )}
           </div>
         </div>
       </a>

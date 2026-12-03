@@ -62,6 +62,10 @@ export interface SanitizedResume {
   fileUrl?: string;
   fileName?: string;
 }
+export interface SanitizedAbout {
+  title: string;
+  summary: string;
+}
 export interface SanitizedProfileOverrides {
   bio?: string;
   location?: string;
@@ -125,6 +129,7 @@ export interface SanitizedConfig {
   seo: SanitizedSEO;
   social: SanitizedSocial;
   resume: SanitizedResume;
+  about: SanitizedAbout;
   profile: SanitizedProfileOverrides;
   skills: Array<SanitizedSkillGroup>;
   experiences: Array<SanitizedExperience>;
