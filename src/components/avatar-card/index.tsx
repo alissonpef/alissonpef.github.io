@@ -8,12 +8,14 @@ interface AvatarCardProps {
   loading: boolean;
   avatarRing: boolean;
   resumeFileUrl?: string;
+  resumeFileName?: string;
 }
 const AvatarCard: React.FC<AvatarCardProps> = ({
   profile,
   loading,
   avatarRing,
   resumeFileUrl,
+  resumeFileName,
 }): React.JSX.Element => {
   return (
     <div className="card shadow-lg card-sm bg-base-100">
@@ -75,10 +77,8 @@ const AvatarCard: React.FC<AvatarCardProps> = ({
           ) : (
             <a
               href={resumeFileUrl}
-              target="_blank"
               className="btn btn-outline btn-sm text-xs mt-6 opacity-50"
-              download
-              rel="noreferrer"
+              download={resumeFileName || true}
             >
               {t.downloadResume}
             </a>

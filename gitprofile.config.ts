@@ -26,7 +26,7 @@ const SOCIAL = {
   stackoverflow: '',
   discord: '',
   telegram: '',
-  website: 'https://alissonpef.github.io/',
+  website: '',
   phone: '',
   email: 'alissonpef@gmail.com',
 };
@@ -45,7 +45,7 @@ const THEME_CONFIG = {
   disableSwitch: false,
   respectPrefersColorScheme: true,
   displayAvatarRing: true,
-  themes: ['light', 'dark', 'dracula', 'procyon', 'night'],
+  themes: ['light', 'dark'],
 };
 
 const CONFIG = {
@@ -84,37 +84,48 @@ const CONFIG = {
   social: SOCIAL,
   resume: {
     fileUrl: '/resume.pdf',
+    fileName: 'resume-alisson-pereira.pdf',
   },
   skills: [
-    'Python',
-    'TypeScript',
-    'JavaScript',
-    'SQL',
-    'PyTorch',
-    'YOLO',
-    'U-Net',
-    'OpenCV',
-    'LLMs',
-    'RAG',
-    'Agents (LLM-as-a-Judge)',
-    'LangChain',
-    'FastAPI',
-    'Pydantic',
-    'Node.js',
-    'Express.js',
-    'pytest',
-    'PostgreSQL',
-    'ChromaDB',
-    'Docker',
-    'Git',
-    'GitHub',
-    'GitHub Actions',
-    'Linux',
+    {
+      category: 'Languages',
+      items: ['Python', 'TypeScript', 'JavaScript', 'SQL'],
+    },
+    {
+      category: 'AI & Computer Vision',
+      items: [
+        'PyTorch',
+        'YOLO',
+        'U-Net',
+        'OpenCV',
+        'LLMs',
+        'RAG',
+        'Agents (LLM-as-a-Judge)',
+        'LangChain',
+      ],
+    },
+    {
+      category: 'Backend',
+      items: ['FastAPI', 'Pydantic', 'Node.js', 'Express.js', 'pytest'],
+    },
+    {
+      category: 'Databases',
+      items: ['PostgreSQL', 'ChromaDB (Vector DB)'],
+    },
+    {
+      category: 'Tools & Technologies',
+      items: ['Docker', 'Git', 'GitHub', 'GitHub Actions', 'Linux'],
+    },
   ],
   experiences: [
     {
       company: 'Global Drones',
       position: 'AI & Computer Vision Engineer',
+      description: [
+        'Lead developer of a web platform that identifies cetaceans in aerial photos, with 95.2% Top-10 and 81.3% Rank-1 accuracy (YOLO, OpenCV, ChromaDB, SuperPoint/LightGlue).',
+        'Fine-tuned YOLO and U-Net models for weed detection and segmentation on high-resolution aerial imagery, reaching 90.1% F1 on a blind test.',
+        'Built an algorithm that finds crop rows and planting gaps without labeled data (over 90% coverage).',
+      ],
       from: 'May 2026',
       to: 'Present',
       companyLink: 'https://globaldrones.com.br/',
@@ -122,6 +133,11 @@ const CONFIG = {
     {
       company: 'Global Drones',
       position: 'AI & Backend Intern',
+      description: [
+        'Developed APIs in FastAPI and Node.js/TypeScript with Pydantic validation, pytest tests, PostgreSQL and Docker.',
+        'First author of the SIBGRAPI 2026 paper: an algorithm that cuts return maneuvers in drone spot spraying by about 50%.',
+        'Built a multi-agent code-review bot (GitHub Actions, RAG) that saves about 5 h/week of tech-lead time, and a weekly reporting app that saves about 4 h/week.',
+      ],
       from: 'September 2025',
       to: 'May 2026',
       companyLink: 'https://globaldrones.com.br/',
@@ -129,6 +145,9 @@ const CONFIG = {
     {
       company: 'Quizlet',
       position: 'Content Creator (Freelance)',
+      description: [
+        'Wrote English study material on Computer Science and Mathematics for a platform with millions of users.',
+      ],
       from: 'June 2024',
       to: 'July 2025',
       companyLink: 'https://quizlet.com',
@@ -136,6 +155,9 @@ const CONFIG = {
     {
       company: 'LabTeC - UFSC',
       position: 'Research Intern',
+      description: [
+        'Built augmented-reality apps for teaching math and chemistry in public schools, in a project funded by MCTI.',
+      ],
       from: 'February 2023',
       to: 'June 2024',
       companyLink: '',
@@ -211,37 +233,48 @@ export const CONFIG_PTBR = {
   social: SOCIAL,
   resume: {
     fileUrl: '/curriculo.pdf',
+    fileName: 'resume-alisson-pereira-ptbr.pdf',
   },
   skills: [
-    'Python',
-    'TypeScript',
-    'JavaScript',
-    'SQL',
-    'PyTorch',
-    'YOLO',
-    'U-Net',
-    'OpenCV',
-    'LLMs',
-    'RAG',
-    'Agentes (LLM-as-a-Judge)',
-    'LangChain',
-    'FastAPI',
-    'Pydantic',
-    'Node.js',
-    'Express.js',
-    'pytest',
-    'PostgreSQL',
-    'ChromaDB',
-    'Docker',
-    'Git',
-    'GitHub',
-    'GitHub Actions',
-    'Linux',
+    {
+      category: 'Linguagens',
+      items: ['Python', 'TypeScript', 'JavaScript', 'SQL'],
+    },
+    {
+      category: 'IA & Visão Computacional',
+      items: [
+        'PyTorch',
+        'YOLO',
+        'U-Net',
+        'OpenCV',
+        'LLMs',
+        'RAG',
+        'Agentes (LLM-as-a-Judge)',
+        'LangChain',
+      ],
+    },
+    {
+      category: 'Backend',
+      items: ['FastAPI', 'Pydantic', 'Node.js', 'Express.js', 'pytest'],
+    },
+    {
+      category: 'Banco de Dados',
+      items: ['PostgreSQL', 'ChromaDB (Banco Vetorial)'],
+    },
+    {
+      category: 'Ferramentas e Tecnologias',
+      items: ['Docker', 'Git', 'GitHub', 'GitHub Actions', 'Linux'],
+    },
   ],
   experiences: [
     {
       company: 'Global Drones',
       position: 'Engenheiro de IA e Visão Computacional',
+      description: [
+        'Desenvolvedor líder de uma plataforma web que identifica cetáceos em fotos aéreas, com 95,2% de acurácia Top-10 e 81,3% Rank-1 (YOLO, OpenCV, ChromaDB, SuperPoint/LightGlue).',
+        'Fine-tuning de modelos YOLO e U-Net para detecção e segmentação de plantas daninhas em imagens aéreas de alta resolução, com 90,1% de F1 em teste cego.',
+        'Criei um algoritmo que encontra linhas e falhas de plantio sem dados rotulados (mais de 90% de cobertura).',
+      ],
       from: 'Maio 2026',
       to: 'Presente',
       companyLink: 'https://globaldrones.com.br/',
@@ -249,6 +282,11 @@ export const CONFIG_PTBR = {
     {
       company: 'Global Drones',
       position: 'Estagiário de IA e Backend',
+      description: [
+        'Desenvolvi APIs em FastAPI e Node.js/TypeScript com validação via Pydantic, testes com pytest, PostgreSQL e Docker.',
+        '1º autor do artigo do SIBGRAPI 2026: algoritmo que reduz em cerca de 50% as manobras de retorno na pulverização localizada com drones.',
+        'Criei um bot de code review multi-agente (GitHub Actions, RAG) que economiza cerca de 5 h/semana da liderança técnica, e um app de reporte semanal que economiza cerca de 4 h/semana.',
+      ],
       from: 'Setembro 2025',
       to: 'Maio 2026',
       companyLink: 'https://globaldrones.com.br/',
@@ -256,6 +294,9 @@ export const CONFIG_PTBR = {
     {
       company: 'Quizlet',
       position: 'Content Creator (Freelance)',
+      description: [
+        'Produzi material de estudo em inglês sobre Ciência da Computação e Matemática para uma plataforma com milhões de usuários.',
+      ],
       from: 'Junho 2024',
       to: 'Julho 2025',
       companyLink: 'https://quizlet.com',
@@ -263,6 +304,9 @@ export const CONFIG_PTBR = {
     {
       company: 'LabTeC - UFSC',
       position: 'Estagiário de Pesquisa',
+      description: [
+        'Desenvolvi aplicativos de realidade aumentada para o ensino de matemática e química em escolas públicas, em projeto financiado pelo MCTI.',
+      ],
       from: 'Fevereiro 2023',
       to: 'Junho 2024',
       companyLink: '',

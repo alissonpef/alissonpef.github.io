@@ -204,6 +204,7 @@ const GitProfile = ({ config }: { config: Config }) => {
                     loading={loading}
                     avatarRing={sanitizedConfig.themeConfig.displayAvatarRing}
                     resumeFileUrl={sanitizedConfig.resume.fileUrl}
+                    resumeFileName={sanitizedConfig.resume.fileName}
                   />
                   <DetailsCard
                     profile={profile}

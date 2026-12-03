@@ -60,10 +60,16 @@ export interface SanitizedSocial {
 }
 export interface SanitizedResume {
   fileUrl?: string;
+  fileName?: string;
+}
+export interface SanitizedSkillGroup {
+  category: string;
+  items: string[];
 }
 export interface SanitizedExperience {
   company?: string;
   position?: string;
+  description?: string[];
   from: string;
   to: string;
   companyLink?: string;
@@ -114,7 +120,7 @@ export interface SanitizedConfig {
   seo: SanitizedSEO;
   social: SanitizedSocial;
   resume: SanitizedResume;
-  skills: Array<string>;
+  skills: Array<SanitizedSkillGroup>;
   experiences: Array<SanitizedExperience>;
   educations: Array<SanitizedEducation>;
   certifications: Array<SanitizedCertification>;

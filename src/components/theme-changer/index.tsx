@@ -1,9 +1,10 @@
-import { RiDice4Line } from 'react-icons/ri';
+import { RiMoonLine, RiSunLine } from 'react-icons/ri';
 import { SanitizedThemeConfig } from '../../interfaces/sanitized-config';
 import { LOCAL_STORAGE_KEY_NAME } from '../../constants';
 import { skeleton } from '../../utils';
-import { getLanguage, t } from '../../utils/i18n';
-import { MouseEvent } from 'react';
+import { getLanguage } from '../../utils/i18n';
+import LanguageSwitcher from '../language-switcher';
+
 const ThemeChanger = ({
   theme,
   setTheme,
@@ -15,111 +16,57 @@ const ThemeChanger = ({
   loading: boolean;
   themeConfig: SanitizedThemeConfig;
 }) => {
-  const changeTheme = (
-    e: MouseEvent<HTMLAnchorElement>,
-    selectedTheme: string,
-  ) => {
-    e.preventDefault();
-    document.querySelector('html')?.setAttribute('data-theme', selectedTheme);
+  const isPt = getLanguage() === 'pt';
+  const themes = themeConfig.themes;
+  const isDark = theme === 'dark';
+
+  const toggleTheme = () => {
+    const nextTheme = isDark ? 'light' : 'dark';
+    if (!themes.includes(nextTheme)) return;
+    document.querySelector('html')?.setAttribute('data-theme', nextTheme);
     if (typeof window !== 'undefined') {
-      localStorage.setItem(LOCAL_STORAGE_KEY_NAME, selectedTheme);
+      localStorage.setItem(LOCAL_STORAGE_KEY_NAME, nextTheme);
     }
-    setTheme(selectedTheme);
+    setTheme(nextTheme);
   };
+
+  const label = isDark
+    ? isPt
+      ? 'Mudar para o tema claro'
+      : 'Switch to light theme'
+    : isPt
+      ? 'Mudar para o tema escuro'
+      : 'Switch to dark theme';
+
   return (
-    <div className="card overflow-visible shadow-lg card-sm bg-base-100 z-50">
-      <div className="flex-row items-center space-x-4 flex pl-6 pr-2 py-4">
-        <div className="flex-1">
-          <h5 className="card-title">
-            {loading ? (
-              skeleton({
-                widthCls: 'w-20',
-                heightCls: 'h-8',
-                className: 'mb-1',
-              })
-            ) : (
-              <span className="text-base-content opacity-70">{t.theme}</span>
-            )}
-          </h5>
-          <span className="text-base-content/50 capitalize text-sm">
-            {loading
-              ? skeleton({ widthCls: 'w-16', heightCls: 'h-5' })
-              : theme === themeConfig.defaultTheme
-                ? t.default
-                : theme}
-          </span>
-        </div>
-        <div className="flex-0 flex items-center gap-2">
-          {!loading && (
-            <div className="flex items-center gap-2 mr-2">
-              {getLanguage() === 'pt' ? (
-                <button
-                  onClick={() => {
-                    localStorage.setItem('language', 'en');
-                    window.location.reload();
-                  }}
-                  className="text-2xl transition-opacity cursor-pointer hover:opacity-80"
-                  title="Switch to English"
-                >
-                  🇺🇸
-                </button>
+    <div className="card shadow-lg card-sm bg-base-100 z-50">
+      <div className="flex items-center justify-between px-6 py-4">
+        {loading ? (
+          <>
+            {skeleton({ widthCls: 'w-20', heightCls: 'h-6' })}
+            {skeleton({ widthCls: 'w-10', heightCls: 'h-10' })}
+          </>
+        ) : (
+          <>
+            <LanguageSwitcher />
+            <button
+              type="button"
+              onClick={toggleTheme}
+              title={label}
+              aria-label={label}
+              className="btn btn-circle btn-ghost btn-sm text-base-content/70 hover:text-base-content"
+            >
+              {isDark ? (
+                <RiSunLine className="h-5 w-5" />
               ) : (
-                <button
-                  onClick={() => {
-                    localStorage.setItem('language', 'pt');
-                    window.location.reload();
-                  }}
-                  className="text-2xl transition-opacity cursor-pointer hover:opacity-80"
-                  title="Mudar para Português"
-                >
-                  🇧🇷
-                </button>
+                <RiMoonLine className="h-5 w-5" />
               )}
-            </div>
-          )}
-          {loading ? (
-            skeleton({
-              widthCls: 'w-12',
-              heightCls: 'h-10',
-              className: 'mr-6',
-            })
-          ) : (
-            <div title="Change Theme" className="dropdown dropdown-end">
-              <div
-                tabIndex={0}
-                className="btn btn-ghost m-1 normal-case opacity-50 text-base-content flex items-center whitespace-nowrap"
-              >
-                <RiDice4Line className="inline-block w-5 h-5 stroke-current" />
-              </div>
-              <div
-                tabIndex={0}
-                className="mt-16 overflow-y-auto shadow-2xl top-px dropdown-content max-h-96 min-w-max rounded-lg bg-base-200 text-base-content z-10"
-              >
-                <ul className="p-4 menu menu-sm">
-                  {[
-                    themeConfig.defaultTheme,
-                    ...themeConfig.themes.filter(
-                      (item) => item !== themeConfig.defaultTheme,
-                    ),
-                  ].map((item, index) => (
-                    <li key={index}>
-                      <a
-                        onClick={(e) => changeTheme(e, item)}
-                        className={`${theme === item ? 'active' : ''}`}
-                      >
-                        <span className="opacity-60 capitalize">
-                          {item === themeConfig.defaultTheme ? t.default : item}
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          )}
-        </div>
+            </button>
+          </>
+        )}
       </div>
     </div>
   );
 };
+
 export default ThemeChanger;

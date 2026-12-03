@@ -2,31 +2,49 @@ import React, { Fragment } from 'react';
 import { SanitizedExperience } from '../../interfaces/sanitized-config';
 import { skeleton } from '../../utils';
 import { t } from '../../utils/i18n';
+
+const isCurrent = (to: string) =>
+  ['present', 'presente'].includes(to.trim().toLowerCase());
+
 const ListItem = ({
   time,
   position,
   company,
   companyLink,
+  description,
+  current = false,
 }: {
   time: React.ReactNode;
   position?: React.ReactNode;
   company?: React.ReactNode;
   companyLink?: string;
+  description?: string[];
+  current?: boolean;
 }) => (
-  <li className="mb-5 ml-4">
+  <li className="mb-6 ml-4">
     <div
-      className="absolute w-2 h-2 bg-base-300 rounded-full border border-base-300 mt-1.5"
-      style={{ left: '-4.5px' }}
+      className={`absolute w-2.5 h-2.5 rounded-full border mt-1.5 ${
+        current ? 'bg-primary border-primary' : 'bg-base-300 border-base-300'
+      }`}
+      style={{ left: '-5.5px' }}
     ></div>
-    <div className="my-0.5 text-xs">{time}</div>
-    <h3 className="font-semibold">{position}</h3>
-    <div className="mb-4 font-normal">
+    <div className="text-xs opacity-60">{time}</div>
+    <h3 className="mt-0.5 text-base font-semibold leading-snug">{position}</h3>
+    <div className="text-sm font-medium opacity-80">
       <a href={companyLink} target="_blank" rel="noreferrer">
         {company}
       </a>
     </div>
+    {description && description.length > 0 && (
+      <ul className="mt-2 list-disc space-y-1 pl-4 text-[13px] font-normal leading-relaxed opacity-80 marker:opacity-50">
+        {description.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    )}
   </li>
 );
+
 const ExperienceCard = ({
   experiences,
   loading,
@@ -55,6 +73,7 @@ const ExperienceCard = ({
     }
     return array;
   };
+
   return (
     <div className="card shadow-lg card-sm bg-base-100">
       <div className="card-body">
@@ -86,6 +105,8 @@ const ExperienceCard = ({
                         ? experience.companyLink
                         : undefined
                     }
+                    description={experience.description}
+                    current={isCurrent(experience.to)}
                   />
                 ))}
               </Fragment>
@@ -96,4 +117,5 @@ const ExperienceCard = ({
     </div>
   );
 };
+
 export default ExperienceCard;
