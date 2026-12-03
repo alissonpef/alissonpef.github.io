@@ -67,6 +67,7 @@ export interface SanitizedAbout {
   summary: string;
 }
 export interface SanitizedProfileOverrides {
+  name?: string;
   bio?: string;
   location?: string;
   company?: string;

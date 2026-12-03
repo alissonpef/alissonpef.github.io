@@ -90,6 +90,7 @@ export const getSanitizedConfig = (
         summary: config?.about?.summary || '',
       },
       profile: {
+        name: config?.profile?.name || '',
         bio: config?.profile?.bio || '',
         location: config?.profile?.location || '',
         company: config?.profile?.company || '',
