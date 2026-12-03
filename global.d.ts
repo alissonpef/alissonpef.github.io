@@ -61,6 +61,12 @@ interface Resume {
   fileUrl?: string;
   fileName?: string;
 }
+interface ProfileOverrides {
+  bio?: string;
+  location?: string;
+  company?: string;
+}
+
 interface SkillGroup {
   category: string;
   items: string[];
@@ -119,6 +125,7 @@ interface Config {
   projects?: Projects;
   seo?: SEO;
   social?: Social;
+  profile?: ProfileOverrides;
   skills?: Array<SkillGroup>;
   experiences?: Array<Experience>;
   certifications?: Array<Certification>;

@@ -144,9 +144,9 @@ const GitProfile = ({ config }: { config: Config }) => {
       setProfile({
         avatar: data.avatar_url,
         name: data.name || ' ',
-        bio: data.bio || '',
-        location: data.location || '',
-        company: data.company || '',
+        bio: sanitizedConfig.profile.bio || data.bio || '',
+        location: sanitizedConfig.profile.location || data.location || '',
+        company: sanitizedConfig.profile.company || data.company || '',
       });
       if (!sanitizedConfig.projects.github.display) {
         return;
@@ -159,6 +159,7 @@ const GitProfile = ({ config }: { config: Config }) => {
     }
   }, [
     sanitizedConfig.github.username,
+    sanitizedConfig.profile,
     sanitizedConfig.projects.github.display,
     getGithubProjects,
     handleError,

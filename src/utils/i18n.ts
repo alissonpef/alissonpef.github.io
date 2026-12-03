@@ -8,12 +8,12 @@ export const getLanguage = () => {
 export const t = {
   downloadResume:
     getLanguage() === 'pt' ? 'Baixar Currículo' : 'Download Resume',
-  basedIn: getLanguage() === 'pt' ? 'Baseado em:' : 'Based in:',
-  organization: getLanguage() === 'pt' ? 'Organização:' : 'Organization:',
+  basedIn: getLanguage() === 'pt' ? 'Localização:' : 'Based in:',
+  organization: getLanguage() === 'pt' ? 'Empresa:' : 'Company:',
   techStack: getLanguage() === 'pt' ? 'Tecnologias' : 'Tech Stack',
   experience: getLanguage() === 'pt' ? 'Experiência' : 'Experience',
-  certification: getLanguage() === 'pt' ? 'Certificações' : 'Certification',
-  education: getLanguage() === 'pt' ? 'Educação' : 'Education',
+  certification: getLanguage() === 'pt' ? 'Reconhecimentos' : 'Awards',
+  education: getLanguage() === 'pt' ? 'Formação acadêmica' : 'Education',
   publications: getLanguage() === 'pt' ? 'Publicações' : 'Publications',
   showcasingFeatured: (count: number) =>
     getLanguage() === 'pt'
@@ -25,8 +25,8 @@ export const t = {
       : `Showcasing ${count} projects`,
   showcasingPublications: (count: number) =>
     getLanguage() === 'pt'
-      ? `Exibindo ${count} publicações`
-      : `Showcasing ${count} publications`,
+      ? `Exibindo ${count} ${count === 1 ? 'publicação' : 'publicações'}`
+      : `Showcasing ${count} ${count === 1 ? 'publication' : 'publications'}`,
   all: getLanguage() === 'pt' ? 'Todos' : 'All',
   author: getLanguage() === 'pt' ? 'Autor' : 'Author',
   noRecentPost:

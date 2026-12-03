@@ -56,7 +56,7 @@ const CONFIG = {
   projects: {
     github: {
       display: true,
-      header: 'Github Projects',
+      header: 'GitHub Projects',
       mode: 'automatic',
       automatic: {
         sortBy: 'stars',
@@ -85,6 +85,11 @@ const CONFIG = {
   resume: {
     fileUrl: '/resume.pdf',
     fileName: 'resume-alisson-pereira.pdf',
+  },
+  profile: {
+    bio: 'AI & Computer Vision Engineer at Global Drones | First author at SIBGRAPI 2026',
+    location: 'Araranguá, SC, Brazil',
+    company: 'Global Drones',
   },
   skills: [
     {
@@ -205,7 +210,7 @@ export const CONFIG_PTBR = {
   projects: {
     github: {
       display: true,
-      header: 'Projetos do Github',
+      header: 'Projetos do GitHub',
       mode: 'automatic',
       automatic: {
         sortBy: 'stars',
@@ -234,6 +239,11 @@ export const CONFIG_PTBR = {
   resume: {
     fileUrl: '/curriculo.pdf',
     fileName: 'resume-alisson-pereira-ptbr.pdf',
+  },
+  profile: {
+    bio: 'Engenheiro de IA e Visão Computacional na Global Drones | 1º autor no SIBGRAPI 2026',
+    location: 'Araranguá, SC, Brasil',
+    company: 'Global Drones',
   },
   skills: [
     {
