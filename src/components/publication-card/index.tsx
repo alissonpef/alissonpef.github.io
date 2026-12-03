@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
-import { AiOutlineBook } from 'react-icons/ai';
+import { AiOutlineFileText } from 'react-icons/ai';
+import { FiArrowUpRight } from 'react-icons/fi';
 import { SanitizedPublication } from '../../interfaces/sanitized-config';
 import { skeleton } from '../../utils';
 import { t } from '../../utils/i18n';
@@ -75,42 +76,42 @@ const PublicationCard = ({
   const renderPublications = () => {
     return publications.map((item, index) => (
       <a
-        className="card shadow-md card-sm bg-base-100 cursor-pointer"
+        className="group card shadow-md card-sm bg-base-100 cursor-pointer transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:ring-1 hover:ring-primary/40"
         key={index}
         href={item.link}
         target="_blank"
         rel="noreferrer"
       >
-        <div className="p-8 h-full w-full">
-          <div className="flex items-center flex-col">
-            <div className="w-full">
-              <div className="px-4">
-                <div className="text-center w-full">
-                  <h2 className="font-medium opacity-60 mb-2">{item.title}</h2>
-                  {item.conferenceName && (
-                    <p className="text-base-content opacity-50 text-sm">
-                      {item.conferenceName}
-                    </p>
-                  )}
-                  {item.journalName && (
-                    <p className="text-base-content opacity-50 text-sm">
-                      {item.journalName}
-                    </p>
-                  )}
-                  {item.authors && (
-                    <p className="text-base-content opacity-50 text-sm">
-                      {t.author}: {item.authors}
-                    </p>
-                  )}
-                  {item.description && (
-                    <p className="mt-2 text-base-content text-sm text-justify">
-                      {item.description}
-                    </p>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
+        <div className="p-6 h-full w-full">
+          {item.conferenceName && (
+            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+              {item.conferenceName}
+            </p>
+          )}
+          {item.journalName && (
+            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+              {item.journalName}
+            </p>
+          )}
+          <h4 className="mt-2 text-lg font-semibold leading-snug text-base-content">
+            {item.title}
+          </h4>
+          {item.authors && (
+            <p className="mt-1 text-sm text-base-content/60">
+              {t.author}: {item.authors}
+            </p>
+          )}
+          {item.description && (
+            <p className="mt-3 text-sm leading-relaxed text-base-content/75">
+              {item.description}
+            </p>
+          )}
+          {item.link && (
+            <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">
+              {t.readPaper}
+              <FiArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </span>
+          )}
         </div>
       </a>
     ));
@@ -130,7 +131,7 @@ const PublicationCard = ({
                   })
                 ) : (
                   <div className="flex items-center justify-center w-12 h-12 bg-primary/10 rounded-xl">
-                    <AiOutlineBook className="text-2xl" />
+                    <AiOutlineFileText className="text-2xl" />
                   </div>
                 )}
                 <div className="min-w-0 flex-1">
@@ -147,7 +148,11 @@ const PublicationCard = ({
                 </div>
               </div>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div
+              className={`grid grid-cols-1 gap-6 ${
+                publications.length > 1 ? 'md:grid-cols-2' : ''
+              }`}
+            >
               {loading ? renderSkeleton() : renderPublications()}
             </div>
           </div>

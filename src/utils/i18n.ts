@@ -15,6 +15,7 @@ export const t = {
   certification: getLanguage() === 'pt' ? 'Reconhecimentos' : 'Awards',
   education: getLanguage() === 'pt' ? 'Formação acadêmica' : 'Education',
   publications: getLanguage() === 'pt' ? 'Publicações' : 'Publications',
+  readPaper: getLanguage() === 'pt' ? 'Ler artigo' : 'Read paper',
   showcasingFeatured: (count: number) =>
     getLanguage() === 'pt'
       ? `Exibindo ${count} repositórios em destaque`

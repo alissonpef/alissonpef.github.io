@@ -13,18 +13,27 @@ const ListItem = ({
   body?: React.ReactNode;
   link?: string;
 }) => (
-  <li className="mb-5 ml-4">
+  <li className="mb-6 ml-4">
     <div
-      className="absolute w-2 h-2 bg-base-300 rounded-full border border-base-300 mt-1.5"
-      style={{ left: '-4.5px' }}
+      className="absolute w-2.5 h-2.5 rounded-full border bg-base-300 border-base-300 mt-1.5"
+      style={{ left: '-5.5px' }}
     ></div>
-    <div className="my-0.5 text-xs">{year}</div>
-    <div className="font-medium">
-      <a href={link} target="_blank" rel="noreferrer">
-        {name}
-      </a>
-    </div>
-    <h3 className="mb-4 font-normal">{body}</h3>
+    <div className="text-xs opacity-60">{year}</div>
+    <h3 className="mt-0.5 text-base font-semibold leading-snug">
+      {link ? (
+        <a
+          href={link}
+          target="_blank"
+          rel="noreferrer"
+          className="hover:text-primary transition-colors"
+        >
+          {name}
+        </a>
+      ) : (
+        name
+      )}
+    </h3>
+    <div className="mt-1 text-[13px] leading-relaxed opacity-80">{body}</div>
   </li>
 );
 const CertificationCard = ({

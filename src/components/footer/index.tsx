@@ -8,7 +8,7 @@ const Footer = ({
 }) => {
   if (!content) return null;
   return (
-    <div className="card-body">
+    <div>
       {loading ? (
         skeleton({ widthCls: 'w-52', heightCls: 'h-6' })
       ) : (

@@ -86,8 +86,13 @@ const CONFIG = {
     fileUrl: '/resume.pdf',
     fileName: 'resume-alisson-pereira.pdf',
   },
+  about: {
+    title: 'About me',
+    summary:
+      "I'm a Computer Engineer from UFSC and an AI & Computer Vision Engineer at Global Drones. I fine-tune and evaluate computer vision models (PyTorch, YOLO, U-Net, OpenCV) on high-resolution aerial imagery, build LLM systems with RAG and vector search, and write the Python and TypeScript backends that put these models into production.",
+  },
   profile: {
-    bio: 'AI & Computer Vision Engineer at Global Drones | First author at SIBGRAPI 2026',
+    bio: 'AI & Computer Vision Engineer',
     location: 'Araranguá, SC, Brazil',
     company: 'Global Drones',
   },
@@ -198,7 +203,7 @@ const CONFIG = {
   },
   hotjar: { id: '', snippetVersion: 6 },
   themeConfig: THEME_CONFIG,
-  footer: `Made with ❤️ by <b>Alisson Pereira</b>`,
+  footer: `© 2026 Álisson Pereira Ferreira`,
   enablePWA: true,
 };
 
@@ -240,8 +245,13 @@ export const CONFIG_PTBR = {
     fileUrl: '/curriculo.pdf',
     fileName: 'resume-alisson-pereira-ptbr.pdf',
   },
+  about: {
+    title: 'Sobre mim',
+    summary:
+      'Sou Engenheiro de Computação pela UFSC e Engenheiro de IA e Visão Computacional na Global Drones. Faço fine-tuning e avalio modelos de visão computacional (PyTorch, YOLO, U-Net, OpenCV) em imagens aéreas de alta resolução, construo sistemas com LLMs, RAG e busca vetorial, e desenvolvo os backends em Python e TypeScript que colocam esses modelos em produção.',
+  },
   profile: {
-    bio: 'Engenheiro de IA e Visão Computacional na Global Drones | 1º autor no SIBGRAPI 2026',
+    bio: 'Engenheiro de IA e Visão Computacional',
     location: 'Araranguá, SC, Brasil',
     company: 'Global Drones',
   },
@@ -352,7 +362,7 @@ export const CONFIG_PTBR = {
   },
   hotjar: { id: '', snippetVersion: 6 },
   themeConfig: THEME_CONFIG,
-  footer: `Feito com ❤️ por <b>Alisson Pereira</b>`,
+  footer: `© 2026 Álisson Pereira Ferreira`,
   enablePWA: true,
 };
 

@@ -15,11 +15,15 @@ import { BG_COLOR } from '../constants';
 import AvatarCard from './avatar-card';
 import { Profile } from '../interfaces/profile';
 import DetailsCard from './details-card';
-import SkillCard from './skill-card';
 import ExperienceCard from './experience-card';
+import AboutCard from './about-card';
 import EducationCard from './education-card';
 import CertificationCard from './certification-card';
-import { GithubProject } from '../interfaces/github-project';
+import {
+  GithubProject,
+  GithubSnapshot,
+  GithubSnapshotRepo,
+} from '../interfaces/github-project';
 import GithubProjectCard from './github-project-card';
 import ExternalProjectCard from './external-project-card';
 import BlogCard from './blog-card';
@@ -135,12 +139,53 @@ const GitProfile = ({ config }: { config: Config }) => {
       sanitizedConfig.projects.github.automatic.exclude.projects,
     ],
   );
-  const loadData = useCallback(async () => {
+  // Build-time snapshot written by scripts/fetch-github-data.mjs. Returns null
+  // when the file is missing (local dev) so the page falls back to the live API.
+  const loadSnapshot = useCallback(async (): Promise<GithubSnapshot | null> => {
     try {
-      const response = await axios.get(
-        `https://api.github.com/users/${sanitizedConfig.github.username}`,
+      const response = await axios.get<GithubSnapshot>(
+        `${import.meta.env.BASE_URL}github-data.json`,
       );
       const data = response.data;
+      return data?.profile && Array.isArray(data.repos) ? data : null;
+    } catch {
+      return null;
+    }
+  }, []);
+
+  const selectSnapshotProjects = useCallback(
+    (repos: GithubSnapshotRepo[]): GithubProject[] => {
+      const github = sanitizedConfig.projects.github;
+      const toKey = (name: string) => name.toLowerCase();
+      if (github.mode !== 'automatic') {
+        const wanted = github.manual.projects.map(toKey);
+        return repos.filter((repo) => wanted.includes(toKey(repo.full_name)));
+      }
+      const excluded = github.automatic.exclude.projects.map(toKey);
+      const sorted = repos
+        .filter((repo) => !(github.automatic.exclude.forks && repo.fork))
+        .filter((repo) => !excluded.includes(toKey(repo.full_name)))
+        .sort((a, b) =>
+          github.automatic.sortBy === 'updated'
+            ? b.pushed_at.localeCompare(a.pushed_at)
+            : Number(b.stargazers_count) - Number(a.stargazers_count) ||
+              b.pushed_at.localeCompare(a.pushed_at),
+        );
+      return sorted.slice(0, github.automatic.limit);
+    },
+    [sanitizedConfig.projects.github],
+  );
+
+  const loadData = useCallback(async () => {
+    try {
+      const snapshot = await loadSnapshot();
+      const data = snapshot
+        ? snapshot.profile
+        : (
+            await axios.get(
+              `https://api.github.com/users/${sanitizedConfig.github.username}`,
+            )
+          ).data;
       setProfile({
         avatar: data.avatar_url,
         name: data.name || ' ',
@@ -151,7 +196,11 @@ const GitProfile = ({ config }: { config: Config }) => {
       if (!sanitizedConfig.projects.github.display) {
         return;
       }
-      setGithubProjects(await getGithubProjects(data.public_repos));
+      setGithubProjects(
+        snapshot
+          ? selectSnapshotProjects(snapshot.repos)
+          : await getGithubProjects(data.public_repos),
+      );
     } catch (error) {
       handleError(error as AxiosError | Error);
     } finally {
@@ -162,6 +211,8 @@ const GitProfile = ({ config }: { config: Config }) => {
     sanitizedConfig.profile,
     sanitizedConfig.projects.github.display,
     getGithubProjects,
+    loadSnapshot,
+    selectSnapshotProjects,
     handleError,
   ]);
   useEffect(() => {
@@ -189,7 +240,7 @@ const GitProfile = ({ config }: { config: Config }) => {
       ) : (
         <>
           <div className={`p-4 lg:p-10 min-h-full ${BG_COLOR}`}>
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 rounded-box">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 rounded-box max-w-7xl mx-auto">
               <div className="col-span-1">
                 <div className="grid grid-cols-1 gap-6">
                   {!sanitizedConfig.themeConfig.disableSwitch && (
@@ -213,12 +264,6 @@ const GitProfile = ({ config }: { config: Config }) => {
                     github={sanitizedConfig.github}
                     social={sanitizedConfig.social}
                   />
-                  {sanitizedConfig.skills.length !== 0 && (
-                    <SkillCard
-                      loading={loading}
-                      skills={sanitizedConfig.skills}
-                    />
-                  )}
                   {sanitizedConfig.experiences.length !== 0 && (
                     <ExperienceCard
                       loading={loading}
@@ -241,6 +286,20 @@ const GitProfile = ({ config }: { config: Config }) => {
               </div>
               <div className="lg:col-span-2 col-span-1">
                 <div className="grid grid-cols-1 gap-6">
+                  {(sanitizedConfig.about.summary ||
+                    sanitizedConfig.skills.length !== 0) && (
+                    <AboutCard
+                      loading={loading}
+                      about={sanitizedConfig.about}
+                      skills={sanitizedConfig.skills}
+                    />
+                  )}
+                  {sanitizedConfig.publications.length !== 0 && (
+                    <PublicationCard
+                      loading={loading}
+                      publications={sanitizedConfig.publications}
+                    />
+                  )}
                   {sanitizedConfig.projects.github.display && (
                     <GithubProjectCard
                       header={sanitizedConfig.projects.github.header}
@@ -248,12 +307,6 @@ const GitProfile = ({ config }: { config: Config }) => {
                       githubProjects={githubProjects}
                       loading={loading}
                       googleAnalyticsId={sanitizedConfig.googleAnalytics.id}
-                    />
-                  )}
-                  {sanitizedConfig.publications.length !== 0 && (
-                    <PublicationCard
-                      loading={loading}
-                      publications={sanitizedConfig.publications}
                     />
                   )}
                   {sanitizedConfig.projects.external.projects.length !== 0 && (
@@ -279,11 +332,9 @@ const GitProfile = ({ config }: { config: Config }) => {
           </div>
           {sanitizedConfig.footer && (
             <footer
-              className={`p-4 footer ${BG_COLOR} text-base-content footer-center`}
+              className={`px-4 pb-8 pt-2 footer ${BG_COLOR} footer-center text-sm text-base-content/50`}
             >
-              <div className="card card-sm bg-base-100 shadow-sm">
-                <Footer content={sanitizedConfig.footer} loading={loading} />
-              </div>
+              <Footer content={sanitizedConfig.footer} loading={loading} />
             </footer>
           )}
         </>

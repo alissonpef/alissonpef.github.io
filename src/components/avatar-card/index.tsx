@@ -58,15 +58,15 @@ const AvatarCard: React.FC<AvatarCardProps> = ({
             {loading || !profile ? (
               skeleton({ widthCls: 'w-48', heightCls: 'h-8' })
             ) : (
-              <span className="text-base-content opacity-70">
-                {profile.name}
-              </span>
+              <span className="text-base-content">{profile.name}</span>
             )}
           </h5>
-          <div className="mt-3 text-base-content font-mono">
+          <div className="mt-2 text-sm leading-relaxed text-balance text-base-content/70">
             {loading || !profile
               ? skeleton({ widthCls: 'w-48', heightCls: 'h-5' })
-              : profile.bio}
+              : profile.bio
+                  ?.split(' | ')
+                  .map((line) => <div key={line}>{line}</div>)}
           </div>
         </div>
         {resumeFileUrl &&
