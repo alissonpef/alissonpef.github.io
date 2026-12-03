@@ -59,10 +59,17 @@ interface Social {
 }
 interface Resume {
   fileUrl?: string;
+  fileName?: string;
 }
+interface SkillGroup {
+  category: string;
+  items: string[];
+}
+
 interface Experience {
   company?: string;
   position?: string;
+  description?: string[];
   from: string;
   to: string;
   companyLink?: string;
@@ -112,7 +119,7 @@ interface Config {
   projects?: Projects;
   seo?: SEO;
   social?: Social;
-  skills?: Array<string>;
+  skills?: Array<SkillGroup>;
   experiences?: Array<Experience>;
   certifications?: Array<Certification>;
   educations?: Array<Education>;

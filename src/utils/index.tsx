@@ -83,8 +83,15 @@ export const getSanitizedConfig = (
       },
       resume: {
         fileUrl: config?.resume?.fileUrl || '',
+        fileName: config?.resume?.fileName || '',
       },
-      skills: config?.skills || [],
+      skills:
+        config?.skills
+          ?.map((group) => ({
+            category: group.category,
+            items: (group.items || []).filter(Boolean),
+          }))
+          .filter((group) => group.items.length > 0) || [],
       experiences:
         config?.experiences?.filter(
           (experience) =>
