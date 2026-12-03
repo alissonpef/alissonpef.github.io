@@ -89,9 +89,10 @@ const CONFIG = {
   about: {
     title: 'About me',
     summary:
-      "I'm a Computer Engineer from UFSC and an AI & Computer Vision Engineer at Global Drones. I fine-tune and evaluate computer vision models (PyTorch, YOLO, U-Net, OpenCV) on high-resolution aerial imagery, build LLM systems with RAG and vector search, and write the Python and TypeScript backends that put these models into production.",
+      "I'm a Computer Engineer from UFSC and an AI & Computer Vision Engineer at Global Drones. I fine-tune and evaluate computer vision models (PyTorch, YOLO, U-Net, OpenCV) on high-resolution aerial imagery, with MLOps (MLflow) to track and version experiments, build LLM systems with RAG and vector search, and write the Python and TypeScript backends that put these models into production.",
   },
   profile: {
+    name: 'Alisson Pereira Ferreira',
     bio: 'AI & Computer Vision Engineer',
     location: 'Araranguá, SC, Brazil',
     company: 'Global Drones',
@@ -115,8 +116,12 @@ const CONFIG = {
       ],
     },
     {
+      category: 'MLOps & Infra',
+      items: ['MLflow', 'Docker', 'GitHub Actions'],
+    },
+    {
       category: 'Backend',
-      items: ['FastAPI', 'Pydantic', 'Node.js', 'Express.js', 'pytest'],
+      items: ['FastAPI', 'Pydantic', 'pytest', 'Node.js', 'Express.js'],
     },
     {
       category: 'Databases',
@@ -124,7 +129,7 @@ const CONFIG = {
     },
     {
       category: 'Tools & Technologies',
-      items: ['Docker', 'Git', 'GitHub', 'GitHub Actions', 'Linux'],
+      items: ['Git', 'GitHub', 'Linux'],
     },
   ],
   experiences: [
@@ -154,7 +159,7 @@ const CONFIG = {
     },
     {
       company: 'Quizlet',
-      position: 'Content Creator (Freelance)',
+      position: 'Content Creator',
       description: [
         'Wrote English study material on Computer Science and Mathematics for a platform with millions of users.',
       ],
@@ -176,7 +181,7 @@ const CONFIG = {
   certifications: [
     {
       name: 'Academic Performance Certificate',
-      body: 'Federal University of Santa Catarina (UFSC) - Maximum performance index (10.00) in the 2024.2 semester',
+      body: 'Federal University of Santa Catarina (UFSC) - Maximum performance index (10.0) in the 2024.2 semester',
       year: '2024.2',
       link: ACADEMIC_CERTIFICATE_LINK,
     },
@@ -203,7 +208,7 @@ const CONFIG = {
   },
   hotjar: { id: '', snippetVersion: 6 },
   themeConfig: THEME_CONFIG,
-  footer: `© 2026 Álisson Pereira Ferreira`,
+  footer: `© 2026 Alisson Pereira Ferreira`,
   enablePWA: true,
 };
 
@@ -248,9 +253,10 @@ export const CONFIG_PTBR = {
   about: {
     title: 'Sobre mim',
     summary:
-      'Sou Engenheiro de Computação pela UFSC e Engenheiro de IA e Visão Computacional na Global Drones. Faço fine-tuning e avalio modelos de visão computacional (PyTorch, YOLO, U-Net, OpenCV) em imagens aéreas de alta resolução, construo sistemas com LLMs, RAG e busca vetorial, e desenvolvo os backends em Python e TypeScript que colocam esses modelos em produção.',
+      'Sou Engenheiro de Computação pela UFSC e Engenheiro de IA e Visão Computacional na Global Drones. Faço fine-tuning e avalio modelos de visão computacional (PyTorch, YOLO, U-Net, OpenCV) em imagens aéreas de alta resolução, com MLOps (MLflow) para rastrear e versionar os experimentos, construo sistemas com LLMs, RAG e busca vetorial, e desenvolvo os backends em Python e TypeScript que colocam esses modelos em produção.',
   },
   profile: {
+    name: 'Alisson Pereira Ferreira',
     bio: 'Engenheiro de IA e Visão Computacional',
     location: 'Araranguá, SC, Brasil',
     company: 'Global Drones',
@@ -274,8 +280,12 @@ export const CONFIG_PTBR = {
       ],
     },
     {
+      category: 'MLOps & Infra',
+      items: ['MLflow', 'Docker', 'GitHub Actions'],
+    },
+    {
       category: 'Backend',
-      items: ['FastAPI', 'Pydantic', 'Node.js', 'Express.js', 'pytest'],
+      items: ['FastAPI', 'Pydantic', 'pytest', 'Node.js', 'Express.js'],
     },
     {
       category: 'Banco de Dados',
@@ -283,7 +293,7 @@ export const CONFIG_PTBR = {
     },
     {
       category: 'Ferramentas e Tecnologias',
-      items: ['Docker', 'Git', 'GitHub', 'GitHub Actions', 'Linux'],
+      items: ['Git', 'GitHub', 'Linux'],
     },
   ],
   experiences: [
@@ -313,7 +323,7 @@ export const CONFIG_PTBR = {
     },
     {
       company: 'Quizlet',
-      position: 'Content Creator (Freelance)',
+      position: 'Content Creator',
       description: [
         'Produzi material de estudo em inglês sobre Ciência da Computação e Matemática para uma plataforma com milhões de usuários.',
       ],
@@ -335,7 +345,7 @@ export const CONFIG_PTBR = {
   certifications: [
     {
       name: 'Certificado de Desempenho Acadêmico',
-      body: 'Universidade Federal de Santa Catarina (UFSC) - Índice de aproveitamento máximo (10,00) no semestre 2024.2',
+      body: 'Universidade Federal de Santa Catarina (UFSC) - Índice de aproveitamento máximo (10.0) no semestre 2024.2',
       year: '2024.2',
       link: ACADEMIC_CERTIFICATE_LINK,
     },
@@ -362,7 +372,7 @@ export const CONFIG_PTBR = {
   },
   hotjar: { id: '', snippetVersion: 6 },
   themeConfig: THEME_CONFIG,
-  footer: `© 2026 Álisson Pereira Ferreira`,
+  footer: `© 2026 Alisson Pereira Ferreira`,
   enablePWA: true,
 };
 

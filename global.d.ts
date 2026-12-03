@@ -67,6 +67,7 @@ interface About {
 }
 
 interface ProfileOverrides {
+  name?: string;
   bio?: string;
   location?: string;
   company?: string;
