@@ -33,8 +33,7 @@ const SOCIAL = {
 
 const PAPER_TITLE =
   'Optimizing UAV Spot Spraying via Adaptive Rectangular Decomposition';
-const PAPER_LINK =
-  'http://sibgrapi.sid.inpe.br/col/sid.inpe.br/sibgrapi/2026/08.31.19.25/doc/thisInformationItemHomePage.html';
+const PAPER_LINK = 'https://doi.org/10.1109/sibgrapi72550.2026.11799183';
 const PAPER_CONFERENCE =
   'SIBGRAPI 2026 (Conference on Graphics, Patterns and Images)';
 const ACADEMIC_CERTIFICATE_LINK =
