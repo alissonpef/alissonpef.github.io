@@ -1,14 +1,10 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import GitProfile from './components/gitprofile.tsx';
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import './styles/main.css';
+import App from './App';
 
-import { getLanguage } from './utils/i18n';
-
-const isPt = getLanguage() === 'pt';
-const configToUse = isPt ? CONFIG_PTBR : CONFIG;
-
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <GitProfile config={configToUse} />
-  </React.StrictMode>,
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
 );
