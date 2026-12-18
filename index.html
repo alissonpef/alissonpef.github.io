@@ -1,29 +1,80 @@
- <!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><%- metaTitle %></title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <meta property="title" content="<%- metaTitle %>" />
-    <meta name="description" content="<%- metaDescription %>" />
+    <title>Álisson Pereira Ferreira | AI &amp; Computer Vision Engineer</title>
+    <meta
+      name="description"
+      content="AI & Computer Vision Engineer | PyTorch, YOLO, U-Net, OpenCV, LLMs, RAG, FastAPI & MLflow | First author at SIBGRAPI 2026 | Computer Engineer (UFSC)"
+    />
 
-    <meta itemprop="name" content="<%- metaTitle %>" />
-    <meta itemprop="description" content="<%- metaDescription %>" />
-    <meta itemprop="image" content="<%- metaImageURL %>" />
-
-    <meta property="og:title" content="<%- metaTitle %>" />
-    <meta property="og:description" content="<%- metaDescription %>" />
-    <meta property="og:image" content="<%- metaImageURL %>" />
-    <meta property="og:image:secure_url" content="<%- metaImageURL %>" />
+    <meta
+      property="og:title"
+      content="Álisson Pereira Ferreira | AI & Computer Vision Engineer"
+    />
+    <meta
+      property="og:description"
+      content="AI & Computer Vision Engineer | PyTorch, YOLO, U-Net, OpenCV, LLMs, RAG, FastAPI & MLflow | First author at SIBGRAPI 2026 | Computer Engineer (UFSC)"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://alissonpef.github.io/" />
+    <meta property="og:image" content="/images/original-photo.jpg" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="<%- metaTitle %>" />
-    <meta name="twitter:description" content="<%- metaDescription %>" />
-    <meta name="twitter:image" content="<%- metaImageURL %>" />
-    <%- googleAnalyticsScript %>
+    <meta
+      name="twitter:title"
+      content="Álisson Pereira Ferreira | AI & Computer Vision Engineer"
+    />
+    <meta
+      name="twitter:description"
+      content="AI & Computer Vision Engineer | PyTorch, YOLO, U-Net, OpenCV, LLMs, RAG & FastAPI | First author at SIBGRAPI 2026"
+    />
+    <meta name="twitter:image" content="/images/original-photo.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- GitHub Pages SPA redirect decoder (pairs with public/404.html) -->
+    <script>
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) {
+              return s.replace(/~and~/g, '&');
+            })
+            .join('?');
+          window.history.replaceState(
+            null,
+            null,
+            l.pathname.slice(0, -1) + decoded + l.hash,
+          );
+        }
+      })(window.location);
+    </script>
+
+    <!-- Google Analytics -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-KB0HCLBJ9M"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-KB0HCLBJ9M');
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -19,10 +19,12 @@ const outFile = resolve(root, 'public', 'github-data.json');
 
 const getUsername = async () => {
   if (process.env.GITHUB_USERNAME) return process.env.GITHUB_USERNAME;
-  const config = await readFile(resolve(root, 'gitprofile.config.ts'), 'utf8');
-  const match = config.match(/username:\s*'([^']+)'/);
-  if (!match) throw new Error('GitHub username not found in config');
-  return match[1];
+  const profile = await readFile(
+    resolve(root, 'src', 'data', 'profile.ts'),
+    'utf8',
+  );
+  const match = profile.match(/githubUsername:\s*'([^']+)'/);
+  return match ? match[1] : 'alissonpef';
 };
 
 const request = async (path) => {
