@@ -17,7 +17,7 @@ const getInitialLocale = (): Locale => {
   } catch {
     // Ignore storage errors in restricted environments
   }
-  return navigator.language.toLowerCase().startsWith('pt') ? 'pt' : 'en';
+  return 'en';
 };
 
 interface LanguageContextValue {
